@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "206068045329",
+    "project_id": "fashion-mart-23da2-0965",
+    "storage_bucket": "fashion-mart-23da2-0965.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:206068045329:android:1e8da7ad3ecdf11c6f03b0",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzOrmoGHpsiIwjKs-DQNi3WWVBsyGwBrQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

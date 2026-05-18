@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users Collection
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Addresses subcollection
+      match /addresses/{addressId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      
+      // Payment Methods subcollection
+      match /paymentMethods/{paymentId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      
+      // Orders subcollection
+      match /orders/{orderId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // Legacy Cart subcollection (if still used)
+      match /cart/{cartItemId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+    
+    // Products: anyone can read, logged-in users can write (admin)
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Default: block everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
